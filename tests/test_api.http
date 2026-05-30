@@ -1,0 +1,56 @@
+### Create Enquiry (Booking)
+POST http://127.0.0.1:8000/enquiry
+Content-Type: application/json
+
+{
+  "channel": "whatsapp",
+  "customer_name": "Alice Smith",
+  "message": "I would like to book a slot for tomorrow."
+}
+
+> {% client.global.set("enquiry_id", response.body.id); %}
+
+###
+
+### Get Enquiry History
+GET http://127.0.0.1:8000/enquiry/{{enquiry_id}}/history
+
+###
+
+### Create Enquiry (Complaint - Escalation)
+POST http://127.0.0.1:8000/enquiry
+Content-Type: application/json
+
+{
+  "channel": "email",
+  "customer_name": "Bob Jones",
+  "message": "This is terrible, I demand a refund immediately!"
+}
+
+> {% client.global.set("complaint_id", response.body.id); %}
+
+###
+
+### Schedule Follow-up
+POST http://127.0.0.1:8000/enquiry/{{enquiry_id}}/follow-up
+Content-Type: application/json
+
+{
+  "delay_minutes": 30,
+  "message_template": "Just checking if you need help."
+}
+
+###
+
+### Escalate Enquiry Manually
+POST http://127.0.0.1:8000/enquiry/{{enquiry_id}}/escalate
+Content-Type: application/json
+
+{
+  "reason": "Customer called and is very angry."
+}
+
+###
+
+### Health Check
+GET http://127.0.0.1:8000/health
